@@ -9,7 +9,6 @@ type Home = {
   title: string;
   description: string;
   hero: { titleBefore: string; titleHighlight: string; titleAfter: string; text: string; cta: string; badges: [string, string]; imageAlt: string };
-  training: { title: string; text: string; cta: string; posterNl: string; posterEn: string };
   medibird: { title: string; logoAlt: string; text: string[]; photoAlt: string };
   partners: { title: string; alts: { stijn: string; medibird: string; billie: string; efrl: string; iffsr: string } };
   falconry: { title: string; intro: string[]; list: string[]; outro: string; cta: string; imageAlt: string };
@@ -33,13 +32,6 @@ export const home: Record<Lang, Home> = {
       cta: 'Neem contact op',
       badges: ['Logo European Falcon Racing League', 'Logo IFFSR'],
       imageAlt: 'Close-up van een valk',
-    },
-    training: {
-      title: 'Falcon Race Open Trainingsdag',
-      text: 'Bedankt voor alle leuke reacties en aanwezigen!',
-      cta: 'Schrijf je in!',
-      posterNl: 'Affiche van de open trainingsdag (Nederlands)',
-      posterEn: 'Affiche van de open trainingsdag (Engels)',
     },
     medibird: {
       title: 'Bedankt aan Medibird!',
@@ -114,13 +106,6 @@ export const home: Record<Lang, Home> = {
       cta: 'Contact us',
       badges: ['European Falcon Racing League logo', 'IFFSR logo'],
       imageAlt: 'Close-up of a falcon',
-    },
-    training: {
-      title: 'Falcon Race Open Training Day',
-      text: 'Thank you for all the kind reactions and to everyone who attended!',
-      cta: 'Register now!',
-      posterNl: 'Poster of the open training day (Dutch)',
-      posterEn: 'Poster of the open training day (English)',
     },
     medibird: {
       title: 'Thank you, Medibird!',

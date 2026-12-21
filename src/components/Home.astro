@@ -14,9 +14,6 @@ import Embed from './Embed.astro';
 import heroImg from '../assets/fotos/valk-closeup.webp';
 import valkerijImg from '../assets/fotos/Hoofdfoto-2.jpeg';
 import ontstaanImg from '../assets/galerij/Falcon-Race-Belgium-20.jpg';
-// Let op: op de oude site heet de Nederlandse affiche '...-engels' en de Engelse zonder toevoeging
-import posterEn from '../assets/fotos/falcon-race-open-training-day.jpeg';
-import posterNl from '../assets/fotos/falcon-race-open-training-day-engels.jpeg';
 import medibirdLogo from '../assets/logos/medibird.png';
 import medibird1 from '../assets/fotos/Medibird-1.jpg';
 import medibird2 from '../assets/fotos/Medibird-2.jpg';
@@ -72,21 +69,6 @@ const partners = [
     <h1>{t.hero.titleBefore} <span class="hero__highlight">{t.hero.titleHighlight}</span> {t.hero.titleAfter}</h1>
     <p class="hero__text" set:html={t.hero.text} />
     <p><a class="btn btn--primary" href="#contact">{t.hero.cta}</a></p>
-  </div>
-</section>
-
-<!-- Open trainingsdag -->
-<section class="section">
-  <div class="container split split--training">
-    <div class="stack">
-      <h2 class="title-xl">{t.training.title}</h2>
-      <p>{t.training.text}</p>
-      <p><a class="btn btn--primary" href="https://forms.gle/A7nA9mpovrmmFBFz8" target="_blank" rel="noopener">{t.training.cta}</a></p>
-    </div>
-    <div class="posters">
-      <Picture src={posterEn} alt={t.training.posterEn} widths={[360, 540, 720]} sizes="(max-width: 860px) 45vw, 380px" formats={['avif', 'webp']} />
-      <Picture src={posterNl} alt={t.training.posterNl} widths={[360, 540, 720]} sizes="(max-width: 860px) 45vw, 380px" formats={['avif', 'webp']} />
-    </div>
   </div>
 </section>
 
@@ -210,15 +192,11 @@ const partners = [
 
   /* Twee kolommen */
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
-  .split--training { grid-template-columns: 2fr 3fr; align-items: start; }
   @media (max-width: 860px) {
-    .split, .split--training { grid-template-columns: 1fr; gap: var(--space-l); }
+    .split { grid-template-columns: 1fr; gap: var(--space-l); }
     .split--reverse > :global(:first-child) { order: 2; }
   }
   .split :global(.split__img img), .split :global(img.split__img) { width: 100%; border-radius: var(--radius-l); aspect-ratio: 3 / 2; object-fit: cover; }
-
-  .posters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); }
-  .posters :global(img) { width: 100%; height: auto; }
 
   /* Medibird */
   .medibird__logo { display: block; width: 160px; }
