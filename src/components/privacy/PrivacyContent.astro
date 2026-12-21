@@ -1,0 +1,199 @@
+---
+/**
+ * Privacyverklaring, automatisch opgebouwd uit src/site.config.ts
+ * (bedrijfsgegevens, mailverzending, Analytics, cookies, ingesloten inhoud, extra verwerkers).
+ *
+ * Dit sjabloon is één keer juridisch na te lezen; daarna geldt het voor alle sites.
+ * Per klant enkel site.config.ts juist invullen (vooral privacy.retention en extraProcessors).
+ */
+import { site } from '../../site.config';
+import ConsentSections from './ConsentSections.astro';
+import { consentProcessors } from '../../lib/consent';
+
+import type { Lang } from '../../i18n';
+
+const { lang = 'nl' } = Astro.props as { lang?: Lang };
+const { contact, form, privacy } = site;
+const address = contact.address.street
+  ? `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`
+  : '';
+const updated = new Date(privacy.updated).toLocaleDateString(lang === 'en' ? 'en-GB' : 'nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const processors = [
+  {
+    name: 'Cloudflare, Inc.',
+    purpose: 'hosting van de website, beveiliging, anonieme bezoekersstatistieken zonder cookies (Cloudflare Web Analytics) en spambescherming van het contactformulier (Cloudflare Turnstile)',
+    url: 'https://www.cloudflare.com/privacypolicy/',
+  },
+  ...(form.provider === 'brevo'
+    ? [{ name: 'Brevo (Sendinblue SAS, Frankrijk)', purpose: 'doorsturen van berichten via het contactformulier', url: 'https://www.brevo.com/legal/privacypolicy/' }]
+    : [{ name: form.smtp.providerName || 'onze e-mailprovider', purpose: 'ontvangen en bewaren van berichten via het contactformulier', url: '' }]),
+  ...consentProcessors,
+  ...privacy.extraProcessors,
+];
+
+const processorsEn = [
+  {
+    name: 'Cloudflare, Inc.',
+    purpose: 'hosting of the website, security, anonymous visitor statistics without cookies (Cloudflare Web Analytics) and spam protection of the contact form (Cloudflare Turnstile)',
+    url: 'https://www.cloudflare.com/privacypolicy/',
+  },
+  ...(form.provider === 'brevo'
+    ? [{ name: 'Brevo (Sendinblue SAS, France)', purpose: 'forwarding messages sent via the contact form', url: 'https://www.brevo.com/legal/privacypolicy/' }]
+    : [{ name: form.smtp.providerName || 'our email provider', purpose: 'receiving and storing messages sent via the contact form', url: '' }]),
+  ...(site.privacy.embeds.includes('youtube')
+    ? [{ name: 'Google Ireland Ltd. (YouTube)', purpose: 'showing embedded videos, only if you load a video yourself', url: 'https://policies.google.com/privacy' }]
+    : []),
+  ...privacy.extraProcessors,
+];
+---
+
+{lang === 'en' ? (
+  <>
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h1>Privacy statement</h1>
+      <p><em>Last updated on {updated}.</em></p>
+
+      <h2>Who is responsible?</h2>
+      <p>
+        {site.name}{address && `, ${address}`}{contact.vat && ` (company number ${contact.vat})`} is
+        responsible for the processing of your personal data through this website.
+        Questions about your privacy can be sent to <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+
+      <h2>What data do we process and why?</h2>
+      <h3>Contact form</h3>
+      <p>
+        When you fill in the contact form, we receive your name, email address and your message. We only use this
+        data to answer and follow up on your question. This is based on your consent and, if your question concerns
+        our activities, on taking steps at your request before any agreement.
+      </p>
+      <p>
+        The website itself does not store your message: it is forwarded to us directly by email.
+        We keep messages {privacy.retentionEn}.
+      </p>
+      <h3>Spam protection</h3>
+      <p>
+        To prevent misuse of the form, we use Cloudflare Turnstile. This involves processing technical data, such as
+        your IP address and characteristics of your browser, based on our legitimate interest in securing the website.
+      </p>
+      <h3>Technical data</h3>
+      <p>
+        With every visit, our hosting provider processes technical data, such as your IP address and browser type,
+        to display and secure the website (legitimate interest).
+      </p>
+      <h3>Visitor statistics</h3>
+      <p>
+        To see how the website is used (e.g. which pages are visited), we use Cloudflare Web Analytics. It works
+        without cookies and without recognising your browser: we only see combined, anonymous figures (legitimate interest).
+      </p>
+
+      <ConsentSections lang="en" />
+
+      <h2>Who do we share your data with?</h2>
+      <p>We never sell your data. We only use these service providers (processors):</p>
+      <ul>
+        {processorsEn.map((p) => (
+          <li>
+            <strong>{p.name}</strong>: {p.purpose}
+            {p.url && <> (<a href={p.url} target="_blank" rel="noopener">privacy policy</a>)</>}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Some of these service providers may process data outside the European Economic Area. This only happens with
+        appropriate safeguards, such as the EU-US Data Privacy Framework or the standard contractual clauses of the
+        European Commission.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You have the right to access, correct or delete your data, to restrict its processing, to object and to
+        data portability. If you gave consent, you can withdraw it at any time. To do so, send an email to
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+      <p>
+        If you are not satisfied with how we handle your data, you can file a complaint with the Belgian
+        <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Data Protection Authority</a>.
+      </p>
+    </div>
+  </section>
+  </>
+) : (
+  <>
+
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h1>Privacyverklaring</h1>
+      <p><em>Laatst bijgewerkt op {updated}.</em></p>
+
+      <h2>Wie is verantwoordelijk?</h2>
+      <p>
+        {site.name}{address && `, ${address}`}{contact.vat && ` (ondernemingsnummer ${contact.vat})`} is
+        verantwoordelijk voor de verwerking van je persoonsgegevens via deze website.
+        Vragen over je privacy kun je stellen via <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+
+      <h2>Welke gegevens verwerken we en waarom?</h2>
+      <h3>Contactformulier</h3>
+      <p>
+        Als je het contactformulier invult, ontvangen we je naam, e-mailadres en je bericht. We gebruiken die gegevens alleen om je vraag te beantwoorden en op te volgen.
+        Dit gebeurt op basis van je toestemming en, als je vraag over onze activiteiten gaat, om op je verzoek
+        stappen te zetten vóór een eventuele overeenkomst.
+      </p>
+      <p>
+        De website zelf slaat je bericht niet op: het wordt rechtstreeks als e-mail naar ons doorgestuurd.
+        We bewaren berichten {privacy.retention}.
+      </p>
+      <h3>Spambescherming</h3>
+      <p>
+        Om misbruik van het formulier te voorkomen, gebruiken we Cloudflare Turnstile. Daarbij worden technische
+        gegevens verwerkt, zoals je IP-adres en kenmerken van je browser. Dit gebeurt op basis van ons
+        gerechtvaardigd belang om de website te beveiligen.
+      </p>
+      <h3>Technische gegevens</h3>
+      <p>
+        Bij elk bezoek verwerkt onze hostingprovider technische gegevens, zoals je IP-adres en het type browser,
+        om de website te kunnen tonen en te beveiligen (gerechtvaardigd belang).
+      </p>
+      <h3>Bezoekersstatistieken</h3>
+      <p>
+        Om te zien hoe de website gebruikt wordt (bv. welke pagina's bezocht worden), gebruiken we Cloudflare Web Analytics.
+        Dat werkt zonder cookies en zonder je browser te herkennen: we zien alleen samengevoegde, anonieme cijfers
+        (gerechtvaardigd belang).
+      </p>
+
+      <ConsentSections lang="nl" />
+
+      <h2>Met wie delen we je gegevens?</h2>
+      <p>We verkopen je gegevens nooit. We schakelen alleen deze dienstverleners (verwerkers) in:</p>
+      <ul>
+        {processors.map((p) => (
+          <li>
+            <strong>{p.name}</strong>: {p.purpose}
+            {p.url && <> (<a href={p.url} target="_blank" rel="noopener">privacybeleid</a>)</>}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Sommige van deze dienstverleners kunnen gegevens verwerken buiten de Europese Economische Ruimte.
+        Dat gebeurt alleen met passende waarborgen, zoals het EU-VS Data Privacy Framework of de
+        standaardcontractbepalingen van de Europese Commissie.
+      </p>
+
+      <h2>Jouw rechten</h2>
+      <p>
+        Je hebt het recht om je gegevens in te kijken, te laten verbeteren of verwijderen, de verwerking te laten
+        beperken, bezwaar te maken en je gegevens over te dragen. Gaf je toestemming, dan kun je die altijd
+        intrekken. Stuur daarvoor een mail naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+      <p>
+        Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de
+        <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a>.
+      </p>
+    </div>
+  </section>
+
+  </>
+)}

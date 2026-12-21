@@ -4,18 +4,18 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://falconrace.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: '',
-  name: 'Bedrijfsnaam',
+  name: 'Falcon Race BE',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description: 'Falconrace.BE is een vzw en de Belgische tak van Falconrace.cz: roofvogelraces, trainingsdagen en valkerij als immaterieel cultureel erfgoed.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
+    email: 'info@falconrace.be',
     phone: '',
     /** Laat leeg wat niet van toepassing is */
     address: {
@@ -28,24 +28,22 @@ export const site = {
   },
 
   /** Hoofdmenu. Volgorde = volgorde in de header. */
-  nav: [
-    { label: 'Home', href: '/' },
-    { label: 'Contact', href: '/#contact' },
-  ],
+  /** Menu per taal: zie src/i18n.ts */
+  nav: [] as { label: string; href: string }[],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: null as { label: string; href: string } | null,
 
   socials: {
-    facebook: '',
-    instagram: '',
+    facebook: 'https://www.facebook.com/profile.php?id=61572443110559',
+    instagram: 'https://www.instagram.com/falconrace.be/',
     linkedin: '',
   },
 
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
+    to: 'info@falconrace.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
@@ -56,13 +54,13 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'website@example.be', name: 'Website' },
+    from: { email: 'info@falconrace.be', name: 'Falcon Race BE' },
     smtp: {
       /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
-      host: 'mail.example.be',
+      host: 'mail.billiebranding.be',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
-      username: 'website@example.be',
+      username: 'info@falconrace.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
       providerName: 'MXroute',
     },
@@ -74,11 +72,16 @@ export const site = {
   },
 
   /**
-   * Google Analytics 4. Leeg = geen tracking en geen cookiebanner.
-   * Ingevuld = cookiebanner verschijnt, GA laadt pas na toestemming.
+   * Bezoekersstatistieken gebeuren standaard via Cloudflare Web Analytics (zonder cookies,
+   * automatisch ingevoegd door Cloudflare, aan te zetten per zone in het dashboard).
+   * Google Analytics 4 en de Meta-pixel alleen als de klant het echt nodig heeft.
+   * Allebei leeg = geen trackers en geen cookiebanner (standaard).
+   * Eén ingevuld = cookiebanner verschijnt, het script laadt pas na toestemming.
    */
   analytics: {
     ga4Id: '',
+    /** Meta-pixel-id. Ook de CSP in public/_headers aanvullen (zie CookieBanner.astro). */
+    metaPixelId: '',
   },
 
   /**
@@ -87,10 +90,14 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
+    updated: '2026-12-21',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
-    /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
+    /** Engelse versie van retention (voor /en/privacy/) */
+    retentionEn: 'for as long as needed to handle your question and any follow-up',
+    /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
+    embeds: ['youtube'] as ('youtube' | 'maps')[],
+    /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool of een andere <Embed type="iframe">) */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },
 };

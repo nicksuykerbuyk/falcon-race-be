@@ -1,59 +1,79 @@
 ---
+import { Picture } from 'astro:assets';
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
+import { ui, localePath, type Lang } from '../i18n';
+import ContactForm from './ContactForm.astro';
+import logo from '../assets/logos/falcon-race-logo.png';
 
-const { contact, socials } = site;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
 const year = new Date().getFullYear();
-const socialLinks = Object.entries(socials).filter(([, url]) => url);
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+const { facebook, instagram } = site.socials;
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__grid">
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
-      {contact.address.street && (
-        <p>
-          {contact.address.street}<br />
-          {contact.address.postalCode} {contact.address.city}
-        </p>
-      )}
-      {contact.vat && <p>Btw: {contact.vat}</p>}
-    </div>
+    <div class="site-footer__info">
+      <a href={localePath('/', lang)} class="site-footer__logo" aria-label={`${site.name} – ${t.toHome}`}>
+        <Picture src={logo} alt="" widths={[120, 240]} sizes="120px" formats={['avif', 'webp']} />
+      </a>
 
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>}
-      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-      {socialLinks.length > 0 && (
-        <ul class="site-footer__socials">
-          {socialLinks.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a></li>
-          ))}
+      <ul class="site-footer__socials">
+        {facebook && (
+          <li>
+            <a href={facebook} target="_blank" rel="noopener" aria-label={t.footer.follow('Facebook')}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.18 10.33c-.98 0-1.18.19-1.18 1.13v1.7c0 .94.2 1.13 1.18 1.13h2.36v6.58c0 .94.2 1.13 1.18 1.13h2.35c.98 0 1.18-.19 1.18-1.13v-6.58h2.65c.73 0 .93-.14 1.13-.82l.5-1.7c.35-1.17.13-1.44-1.13-1.44h-3.15V7.5c0-.62.53-1.13 1.18-1.13h3.35c.98 0 1.18-.19 1.18-1.13V3.13C19.98 2.19 19.79 2 18.8 2h-3.35c-3.25 0-5.9 2.53-5.9 5.65v2.68z" />
+              </svg>
+            </a>
+          </li>
+        )}
+        {instagram && (
+          <li>
+            <a href={instagram} target="_blank" rel="noopener" aria-label={t.footer.follow('Instagram')}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12c0-4.48 0-6.72 1.39-8.11C5.28 2.5 7.52 2.5 12 2.5s6.72 0 8.11 1.39C21.5 5.28 21.5 7.52 21.5 12s0 6.72-1.39 8.11C18.72 21.5 16.48 21.5 12 21.5s-6.72 0-8.11-1.39C2.5 18.72 2.5 16.48 2.5 12z" />
+                <path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z" />
+                <path d="M17.51 6.5h-.01" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+          </li>
+        )}
+      </ul>
+
+      <div class="site-footer__legal">
+        <p>Copyright {year} © {site.name}</p>
+        <ul>
+          <li><a href={localePath('/privacy/', lang)}>{t.footer.privacy}</a></li>
+          {needsConsent && <li><button type="button" data-cookie-settings>{t.footer.cookies}</button></li>}
+          <li><a href="https://billiebranding.be" target="_blank" rel="noopener">{t.footer.madeBy}</a></li>
         </ul>
-      )}
+      </div>
     </div>
-  </div>
 
-  <div class="container site-footer__bottom">
-    <p>© {year} {site.name}</p>
-    <ul>
-      <li><a href="/privacy">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
-      <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
-    </ul>
+    <div id="contact" class="site-footer__form">
+      <h2 class="sr-only">{t.footer.contactTitle}</h2>
+      <ContactForm lang={lang} />
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
+  .site-footer { background: var(--color-bg-alt); padding-block: var(--space-xl); font-size: var(--text-s); }
   .site-footer a, .site-footer button { color: inherit; }
-  .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-weight: 700; font-size: var(--text-m); }
+  .site-footer__grid { display: grid; gap: var(--space-xl); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr; } }
+  .site-footer__info { display: grid; gap: var(--space-m); justify-items: start; }
+  .site-footer__logo { display: block; width: var(--partner-logo); }
   .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
-  .site-footer__bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
-    margin-top: var(--space-xl); padding-block: var(--space-m);
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-  }
-  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+  .site-footer__socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-bg); transition: background-color 0.2s; }
+  .site-footer__socials a:hover { background: var(--color-yellow); color: var(--color-text); }
+  .site-footer__legal { display: grid; gap: var(--space-xs); }
+  .site-footer__legal ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); list-style: none; padding: 0; }
+  .site-footer__legal button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
 </style>

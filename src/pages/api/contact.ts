@@ -14,6 +14,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { site } from '../../site.config';
 import { sendMail, MailConfigError, type MailSecrets } from '../../lib/mail';
+import { apiErrors } from '../../i18n';
 
 export const prerender = false;
 
@@ -27,9 +28,13 @@ const escape = (s: string) =>
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   const wantsJson = request.headers.get('accept')?.includes('application/json');
+  // Taal van het formulier (veld "lang"); de body wordt hieronder pas gelezen, dus eerst een kloon
+  const lang = String((await request.clone().formData().catch(() => null))?.get('lang') ?? '') === 'en' ? 'en' : 'nl';
+  const e = apiErrors[lang];
+  const thanks = lang === 'en' ? '/en/bedankt' : '/bedankt';
   const fail = (error: string, status = 400) =>
-    wantsJson ? Response.json({ error }, { status }) : redirect('/bedankt?status=fout', 303);
-  const ok = () => (wantsJson ? Response.json({ ok: true }) : redirect('/bedankt', 303));
+    wantsJson ? Response.json({ error }, { status }) : redirect(`${thanks}?status=fout`, 303);
+  const ok = () => (wantsJson ? Response.json({ ok: true }) : redirect(thanks, 303));
 
   const vars = env as unknown as Env;
   const ip = request.headers.get('cf-connecting-ip') ?? '';
@@ -37,12 +42,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   // Verzendlimiet: zie "ratelimits" in wrangler.jsonc
   if (vars.CONTACT_LIMITER && ip) {
     const { success } = await vars.CONTACT_LIMITER.limit({ key: ip });
-    if (!success) return fail('Je hebt net al een bericht verstuurd. Probeer het binnen een minuut opnieuw.', 429);
+    if (!success) return fail(e.limit, 429);
   }
 
   // Alleen formulieren vanaf de eigen site aanvaarden
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return fail('Ongeldige aanvraag.', 403);
+  if (origin && origin !== new URL(request.url).origin) return fail(e.invalid, 403);
 
   const form = await request.formData();
   const get = (key: string) => String(form.get(key) ?? '').trim();
@@ -58,12 +63,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const page = get('page').slice(0, 200);
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return fail('Vul je naam, een geldig e-mailadres en je bericht in.');
+    return fail(e.fields);
   }
-  if (get('privacy') !== 'ja') return fail('Gelieve akkoord te gaan met de privacyverklaring.');
+  if (get('privacy') !== 'ja') return fail(e.privacy);
 
   // Turnstile
-  if (!vars.TURNSTILE_SECRET_KEY) return fail('Het formulier is nog niet volledig ingesteld.', 500);
+  if (!vars.TURNSTILE_SECRET_KEY) return fail(e.setup, 500);
   const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     body: new URLSearchParams({
@@ -74,13 +79,14 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   })
     .then((r) => r.json() as Promise<{ success: boolean }>)
     .catch(() => ({ success: false }));
-  if (!verify.success) return fail('De spamcontrole is mislukt.');
+  if (!verify.success) return fail(e.spam);
 
   const rows: [string, string][] = [
     ['Naam', name],
     ['E-mail', email],
     ...(phone ? ([['Telefoon', phone]] as [string, string][]) : []),
     ['Pagina', page],
+    ['Taal', lang === 'en' ? 'Engels' : 'Nederlands'],
   ];
   const html = `
     <h2>${escape(subject)}</h2>
@@ -103,8 +109,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     );
   } catch (err) {
     console.error('Mailfout', site.form.provider, err);
-    if (err instanceof MailConfigError) return fail('Het formulier is nog niet volledig ingesteld.', 500);
-    return fail('Je bericht kon niet verzonden worden.', 502);
+    if (err instanceof MailConfigError) return fail(e.setup, 500);
+    return fail(e.send, 502);
   }
 
   return ok();

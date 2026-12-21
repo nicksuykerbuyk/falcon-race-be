@@ -8,7 +8,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="eyebrow">Fout 404</p>
       <h1>Deze pagina bestaat niet (meer)</h1>
       <p>De link is misschien verouderd of er zit een typfout in het adres.</p>
-      <p><a class="btn btn--primary" href="/">Terug naar de homepage</a></p>
+      <p lang="en">This page does not exist (anymore).</p>
+      <p class="not-found__actions">
+        <a class="btn btn--primary" href="/">Terug naar de homepage</a>
+        <a class="btn btn--outline" href="/en/" lang="en">English homepage</a>
+      </p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .not-found__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); justify-content: center; }
+</style>

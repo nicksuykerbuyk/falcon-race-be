@@ -9,23 +9,27 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #000000;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  /* Merkgeel en -rood uit het logo (oude ACSS-instellingen) */
+  --color-yellow: #f6df41;
+  --color-red: #e8253d;
+  --color-overlay: rgb(0 0 0 / 0.55);
+  --color-accent: #000000;
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-text: #000000;
+  --color-text-muted: #4a4a4a;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #f2f2f2;
+  --color-border: #dcdcdc;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
   /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 500;
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
 
@@ -35,7 +39,7 @@
   --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
   --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
   --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
@@ -54,8 +58,11 @@
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1366px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 96px;
+  --logo-height: 66px;
+  --partner-logo: 120px;
+  --badge-size: 144px;
 }

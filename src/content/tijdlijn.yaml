@@ -1,0 +1,102 @@
+# Tijdlijn "Falcon Race door de jaren heen" (NL + EN). Volgorde hier = volgorde op de site.
+- id: 2023-falconrace-cz
+  datum: { nl: '2023', en: '2023' }
+  titel: { nl: Falconrace.cz, en: Falconrace.cz }
+  tekst:
+    nl: De toekomstige bestuursleden van Falconrace.be waren al jaren actieve valkeniers met jachtreizen door heel Europa. Toen ze hoorden over een roofvogelrace in Tsjechië, twijfelden ze geen seconde om deel te nemen. Het succesvolle evenement en de behaalde prijzen door de Belgische delegatie plantten het zaadje voor Falconrace.be.
+    en: The future board members of Falconrace.be had been active hunting falconers for years, traveling across Europe. When they heard about a bird of prey race in the Czech Republic, they didn’t hesitate to participate. The successful event and the prizes won by the Belgian delegation planted the seed for Falconrace.be.
+  foto: ../assets/tijdlijn/Falconrace-2023.jpg
+  alt: { nl: Falconrace.cz in 2023, en: Falconrace.cz in 2023 }
+
+- id: 2024-falconrace-cz-hunting-days
+  datum: { nl: '2024', en: '2024' }
+  titel: { nl: Falconrace.cz & hunting days, en: Falconrace.cz & hunting days }
+  tekst:
+    nl: In 2024 keerden de toekomstige bestuursleden van Falconrace.be terug naar Tsjechië voor Falconrace.cz, gevolgd door jachtdagen op de bruine haas. De race en jacht boden spectaculaire vluchten, internationale ontmoetingen en waardevolle kennis die ze later in België konden toepassen.
+    en: In 2024, the future board members of Falconrace.be returned to the Czech Republic for Falconrace.cz, followed by brown hare hunting days. The race and hunts provided spectacular flights, international connections, and valuable knowledge they could later apply in Belgium.
+  foto: ../assets/tijdlijn/Falconrace-2024.jpg
+  alt: { nl: Falconrace.cz en jachtdagen in 2024, en: Falconrace.cz and hunting days in 2024 }
+  video: https://www.youtube.com/watch?v=0nsAuSG0fK4&t=72s
+
+- id: 2024-oprichting
+  datum: { nl: '2024', en: '2024' }
+  titel: { nl: Oprichting Falconrace.be, en: Founding of Falconrace.be }
+  tekst:
+    nl: Na de eerste twee deelnames aan de Tsjechische race besloten drie Belgische valkeniers, in samenspraak met Falconrace.cz, de Belgische tak Falconrace.be op te richten om ook hier de valkerijtraditie te verzekeren via roofvogelraces en internationale uitwisseling te stimuleren.
+    en: After the first two participations in the Czech race, three Belgian falconers, in consultation with Falconrace.cz, decided to establish the Belgian branch Falconrace.be to safeguard falconry traditions through bird of prey races and to stimulate international exchange.
+  foto: ../assets/logos/falcon-race-logo.png
+  alt: { nl: Logo van Falcon Race BE, en: Falcon Race BE logo }
+  logo: true
+
+- id: 2024-training-day-1
+  datum: { nl: Augustus 2024, en: August 2024 }
+  titel: { nl: Training Day 1, en: Training Day 1 }
+  tekst:
+    nl: Op 17 augustus organiseerde Falconrace.be zijn eerste officiële trainingsdag in Essen, waar meer dan 30 valkeniers en 15 roofvogels samenkwamen om te trainen en ervaringen uit te wisselen. De deelnemers kwamen uit België, Nederland en Tsjechië en maakten kennis met de moderne falconrace-aanpak en nieuwe technologieën binnen de valkerij. De trainingsdag stond in het teken van samenwerking, sociale ontmoeting en de voorbereiding op de race in Tsjechië op 20 september.
+    en: On August 17, Falconrace.be organized its first official training day in Essen, bringing together more than 30 falconers and 15 birds of prey to train and exchange experiences. Participants came from Belgium, the Netherlands and the Czech Republic and were introduced to the modern falconrace approach and new technologies in falconry. The training day focused on cooperation, social interaction and preparation for the race in the Czech Republic on September 20.
+  foto: ../assets/tijdlijn/Training-day-1.jpg
+  alt: { nl: Eerste trainingsdag in Essen, en: First training day in Essen }
+
+- id: 2024-training-day-2
+  datum: { nl: Oktober 2024, en: October 2024 }
+  titel: { nl: Training Day 2, en: Training Day 2 }
+  tekst:
+    nl: De tweede trainingsdag in Essen was gesloten voor publiek en diende als generale repetitie voor de deelnemers aan Falconrace.cz. De dag stond in het teken van intensieve training en het optimaal voorbereiden van de roofvogels op de internationale race.
+    en: The second training day in Essen was closed to the public and served as a rehearsal for Falconrace.cz participants. The focus was on intensive training and optimally preparing the birds of prey for the international race.
+  foto: ../assets/tijdlijn/Training-day-2.jpg
+  alt: { nl: Tweede trainingsdag in Essen, en: Second training day in Essen }
+
+- id: 2025-falconrace-cz
+  datum: { nl: '2025', en: '2025' }
+  titel: { nl: Falconrace.cz, en: Falconrace.cz }
+  tekst:
+    nl: De derde editie van Falconrace.cz was een groot succes voor de Belgische delegatie. Met twee podiumplaatsen keerden de tien Belgische valkeniers tevreden naar huis.
+    en: The third edition of Falconrace.cz was a great success for the Belgian delegation. With two podium finishes, the ten Belgian falconers returned home satisfied.
+  foto: ../assets/tijdlijn/Falconrace-2025.jpg
+  alt: { nl: Falconrace.cz in 2025, en: Falconrace.cz in 2025 }
+  video: https://www.youtube.com/watch?v=PuNvG6wCMDI&t=56s
+
+- id: 2025-hunting-days
+  datum: { nl: '2025', en: '2025' }
+  titel: { nl: Hunting Days, en: Hunting Days }
+  tekst:
+    nl: De Falconrace.cz werd gevolgd door jachtdagen op hazen, een groot succes waarbij bijna alle valkeniers hazen wisten te vangen.
+    en: The Falconrace.cz was followed by hare hunting days, a great success with almost all falconers catching hares.
+  foto: ../assets/tijdlijn/Hunting-days-2025.jpg
+  alt: { nl: Jachtdagen in 2025, en: Hunting days in 2025 }
+
+- id: 2025-jachtreis-spanje
+  datum: { nl: November 2025, en: November 2025 }
+  titel: { nl: Jachtreis Spanje, en: Hunting trip Spain }
+  tekst:
+    nl: Enkele leden van Falconrace.be verkenden de jachtmogelijkheden in Spanje. Dezelfde woestijnbuizerds die eerder topfit werden getraind voor Falconrace.cz, lieten nu hun vaardigheden zien tijdens de jacht op Spaanse konijnen.
+    en: A few members of Falconrace.be explored hunting opportunities in Spain. The same Harris hawks that had received early fitness training for Falconrace.cz now showcased their skills hunting Spanish rabbits.
+  foto: ../assets/tijdlijn/Jachtreis-Spanje.jpg
+  alt: { nl: Jachtreis in Spanje, en: Hunting trip in Spain }
+
+- id: 2026-training-day-3
+  datum: { nl: Februari 2026, en: February 2026 }
+  titel: { nl: Training Day 3, en: Training Day 3 }
+  tekst:
+    nl: Op 8 februari kwamen valkeniers voor de derde keer samen in Essen voor een internationale trainingsdag met zo’n 25 vogels en deelnemers uit Vlaanderen, Wallonië, Nederland, Engeland, Tsjechië en Slovakije. Naast gezamenlijke training en kennisuitwisseling maakten we kennis met nieuwe technologie zoals de Rocrow, gebruikt voor de Huntrace. Dankzij het mooie weer en de goede organisatie werd het een geslaagde en gezellige dag.
+    en: On February 8, falconers gathered in Essen for the third time for an international training day with around 25 birds and participants from Flanders, Wallonia, the Netherlands, England, the Czech Republic and Slovakia. In addition to joint training and knowledge exchange, we were introduced to new technology such as the Rocrow, used for the Huntrace. With pleasant weather and good organization, the day turned into a successful and enjoyable event.
+  foto: ../assets/tijdlijn/Training-day-3.jpg
+  alt: { nl: Derde trainingsdag in Essen, en: Third training day in Essen }
+
+- id: 2026-iffsr-meeting
+  datum: { nl: Februari 2026, en: February 2026 }
+  titel: { nl: IFFSR meeting, en: IFFSR meeting }
+  tekst:
+    nl: Een week later werd het bestuur van Falconrace.be uitgenodigd op een internationale valkenrace in Dubai. In de Golfregio, het mekka van de valkenraces, kregen we de kans om van professionele organisatoren te leren en waardevolle contacten te leggen. Na een succesvol weekend keerden we terug naar België met nieuwe kennis om Falconrace.be verder te ontwikkelen.
+    en: A week later, the board of Falconrace.be was invited to an international falcon race in Dubai. In the Gulf region, the mecca of falcon racing, we had the chance to learn from professional organizers and make valuable contacts. After a successful weekend, we returned to Belgium with new knowledge to develop Falconrace.be further.
+  foto: ../assets/tijdlijn/IFFSR.jpg
+  alt: { nl: IFFSR-meeting in Dubai, en: IFFSR meeting in Dubai }
+
+- id: 2026-iaf-museum
+  datum: { nl: Maart 2026, en: March 2026 }
+  titel: { nl: Bezoek IAF museum, en: Visit IAF museum }
+  tekst:
+    nl: Enkele van onze leden brachten een bezoek aan het Museum of International Falconry in Brussel, een unieke plek gewijd aan de geschiedenis en traditie van de valkerij. Het bezoek bood een inspirerende inkijk in het internationale erfgoed van de valkerij en was een absolute aanrader. Hartelijk dank aan de International Association for Falconry voor de gastvrijheid.
+    en: Some of our members visited the Museum of International Falconry in Brussels, a unique place dedicated to the history and tradition of falconry. The visit offered an inspiring insight into the international heritage of falconry and was an absolute must. Many thanks to the International Association for Falconry for their warm hospitality.
+  foto: ../assets/tijdlijn/IAF-museum.jpg
+  alt: { nl: Bezoek aan het museum van de IAF in Brussel, en: Visit to the IAF museum in Brussels }

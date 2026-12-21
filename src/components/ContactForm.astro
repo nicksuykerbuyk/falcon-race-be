@@ -1,36 +1,41 @@
 ---
 /**
- * Contactformulier: Turnstile tegen spam, verzending via /api/contact (Brevo).
- * Werkt ook zonder JavaScript (gewone POST, daarna doorverwijzing naar /bedankt).
+ * Contactformulier: Turnstile tegen spam, verzending via /api/contact.
+ * Werkt ook zonder JavaScript (gewone POST, daarna doorverwijzing naar /bedankt of /en/bedankt).
  */
 import { site } from '../site.config';
+import { ui, localePath, type Lang } from '../i18n';
 
 interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  lang: Lang;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { lang, showPhone = false } = Astro.props;
+const t = ui[lang].form;
+const subject = Astro.props.subject ?? t.subject;
 ---
 
-<form class="contact-form" method="post" action="/api/contact" novalidate>
+<form class="contact-form" method="post" action="/api/contact" novalidate data-msg-sending={t.sending} data-msg-success={t.success} data-msg-error={t.error} data-msg-retry={t.retry}>
+  <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="subject" value={subject} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
   <!-- Honeypot: onzichtbaar voor mensen, bots vullen het in -->
   <div class="contact-form__hp" aria-hidden="true">
-    <label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <label>{t.honeypot} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
 
   <div class="contact-form__row">
     <label>
-      <span>Naam *</span>
-      <input type="text" name="name" required autocomplete="name" maxlength="120" />
+      <span>{t.name} *</span>
+      <input type="text" name="name" required autocomplete="name" maxlength="120" placeholder={t.namePh} />
     </label>
     <label>
-      <span>E-mailadres *</span>
-      <input type="email" name="email" required autocomplete="email" maxlength="200" />
+      <span>{t.email} *</span>
+      <input type="email" name="email" required autocomplete="email" maxlength="200" placeholder={t.emailPh} />
     </label>
   </div>
 
@@ -42,18 +47,18 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
   )}
 
   <label>
-    <span>Bericht *</span>
-    <textarea name="message" rows="6" required maxlength="5000"></textarea>
+    <span>{t.message} *</span>
+    <textarea name="message" rows="6" required maxlength="5000" placeholder={t.messagePh}></textarea>
   </label>
 
   <label class="contact-form__check">
     <input type="checkbox" name="privacy" value="ja" required />
-    <span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy" target="_blank">privacyverklaring</a>. *</span>
+    <span>{t.privacy[0]}<a href={localePath('/privacy/', lang)} target="_blank">{t.privacy[1]}</a>{t.privacy[2]} *</span>
   </label>
 
-  <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
+  <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language={lang}></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur</button>
+  <button type="submit" class="btn btn--primary">{t.send}</button>
   <p class="contact-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -74,7 +79,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
       }
 
       button.disabled = true;
-      status.textContent = 'Bezig met verzenden…';
+      status.textContent = form.dataset.msgSending ?? '';
 
       try {
         const res = await fetch(form.action, {
@@ -83,7 +88,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           headers: { Accept: 'application/json' },
         });
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        if (!res.ok) throw new Error(data.error || 'Er ging iets mis.');
+        if (!res.ok) throw new Error(data.error || form.dataset.msgError);
         // Conversie voor Google Analytics (doet niets als GA niet actief is)
         // @ts-expect-error gtag is globaal geladen door CookieBanner
         window.gtag?.('event', 'generate_lead', {
@@ -91,10 +96,10 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = form.dataset.msgSuccess ?? '';
         status.classList.add('is-success');
       } catch (err) {
-        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';
+        status.textContent = (err as Error).message + (form.dataset.msgRetry ?? '');
         status.classList.add('is-error');
       } finally {
         button.disabled = false;

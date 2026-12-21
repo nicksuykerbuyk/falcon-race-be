@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import { ui, langs, switchPath, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -8,9 +9,11 @@ interface Props {
   noindex?: boolean;
   /** Extra structured data (JSON-LD) voor deze pagina */
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  lang: Lang;
 }
 
-const { title, description = site.description, image = site.ogImage, noindex = false, schema } = Astro.props;
+const { title, description = site.description, image = site.ogImage, noindex = false, schema, lang } = Astro.props;
+const alternates = langs.map((l) => ({ hreflang: ui[l].htmlLang, href: new URL(switchPath(Astro.url.pathname, l), site.url).href }));
 
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -19,10 +22,12 @@ const imageUrl = new URL(image, site.url).href;
 const { address } = site.contact;
 const organization = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'SportsOrganization',
   name: site.name,
   url: site.url,
   description: site.description,
+  logo: new URL('/logo-falcon-race.svg', site.url).href,
+  sameAs: Object.values(site.socials).filter(Boolean),
   ...(site.contact.email && { email: site.contact.email }),
   ...(site.contact.phone && { telephone: site.contact.phone }),
   ...(address.city && {
@@ -44,9 +49,11 @@ const schemas = [organization, ...(schema ? (Array.isArray(schema) ? schema : [s
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
 
 <meta property="og:type" content="website" />
-<meta property="og:locale" content={site.locale.replace('-', '_')} />
+<meta property="og:locale" content={ui[lang].ogLocale} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

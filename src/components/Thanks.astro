@@ -1,0 +1,28 @@
+---
+/** Bedankpagina: enkel gebruikt als het formulier zonder JavaScript verzonden wordt. */
+import { site } from '../site.config';
+import { ui, localePath, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].thanks;
+---
+
+<section class="section">
+  <div class="container container--narrow stack" style="text-align: center">
+    <div data-status="ok" class="stack">
+      <h1>{t.okTitle}</h1>
+      <p>{t.okText}</p>
+    </div>
+    <div data-status="fout" class="stack" hidden>
+      <h1>{t.errTitle}</h1>
+      <p>{t.errText} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+    </div>
+    <p><a class="btn btn--primary" href={localePath('/', lang)}>{t.back}</a></p>
+  </div>
+</section>
+<script is:inline>
+  if (new URLSearchParams(location.search).get('status') === 'fout') {
+    document.querySelector('[data-status="ok"]').hidden = true;
+    document.querySelector('[data-status="fout"]').hidden = false;
+  }
+</script>

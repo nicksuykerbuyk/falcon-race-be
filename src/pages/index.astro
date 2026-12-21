@@ -1,20 +1,9 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Home from '../components/Home.astro';
+import { home } from '../content/home';
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
-    </div>
-  </section>
-
-  <ContactBlock />
+<BaseLayout title={home.nl.title} description={home.nl.description} lang="nl">
+  <Home lang="nl" />
 </BaseLayout>

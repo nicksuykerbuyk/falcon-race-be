@@ -1,0 +1,10 @@
+---
+/** Privacy statement (EN). The text itself is in src/components/privacy/PrivacyContent.astro. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PrivacyContent from '../../components/privacy/PrivacyContent.astro';
+import { site } from '../../site.config';
+---
+
+<BaseLayout title="Privacy statement" description={`How ${site.name} handles your personal data.`} lang="en" noindex>
+  <PrivacyContent lang="en" />
+</BaseLayout>

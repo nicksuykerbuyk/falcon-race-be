@@ -20,6 +20,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !['/bedankt/', '/privacy/', '/404/'].some((p) => page.endsWith(p)),
+      i18n: { defaultLocale: 'nl', locales: { nl: 'nl-BE', en: 'en' } },
     }),
   ],
 
@@ -36,9 +37,17 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Koppen: Gendy (eigen lettertype van de oude site)
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Gendy',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: { variants: [{ weight: 500, style: 'normal', src: ['./src/assets/fonts/Gendy.woff'] }] },
+    },
+    {
+      // Lopende tekst: Montserrat (variabel), lokaal uit het npm-pakket @fontsource-variable/montserrat
+      provider: fontProviders.local(),
+      name: 'Montserrat',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
@@ -46,7 +55,7 @@ export default defineConfig({
           {
             weight: '100 900',
             style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            src: ['./node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2'],
           },
         ],
       },

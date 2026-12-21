@@ -1,0 +1,113 @@
+---
+/**
+ * Tijdlijn "Falcon Race door de jaren heen": horizontale slider (scroll-snap) met pijltjes.
+ * Zonder JavaScript kun je gewoon horizontaal scrollen/vegen.
+ */
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Lang } from '../../i18n';
+import { home } from '../../content/home';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang].timeline;
+const items = await getCollection('tijdlijn');
+---
+
+<div class="timeline" data-timeline>
+  <button type="button" class="timeline__btn timeline__prev" aria-label={t.prev} data-dir="-1" aria-controls="tijdlijn-lijst">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+  <ol class="timeline__track" id="tijdlijn-lijst" tabindex="0">
+    {items.map(({ data }) => (
+      <li class="timeline__item">
+        <div class={`timeline__photo${data.logo ? ' timeline__photo--logo' : ''}`}>
+          <Picture src={data.foto} alt={data.alt[lang]} widths={[360, 540, 720]} sizes="(max-width: 700px) 85vw, (max-width: 1100px) 45vw, 420px" formats={['avif', 'webp']} />
+        </div>
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <div class="timeline__body">
+          <p class="timeline__date">{data.datum[lang]}</p>
+          <h3>{data.titel[lang]}</h3>
+          {data.tekst[lang].split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+          {data.video && <p><a href={data.video} target="_blank" rel="noopener">{t.video}</a></p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="timeline__btn timeline__next" aria-label={t.next} data-dir="1" aria-controls="tijdlijn-lijst">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.timeline__track')!;
+    const prev = root.querySelector<HTMLButtonElement>('.timeline__prev')!;
+    const next = root.querySelector<HTMLButtonElement>('.timeline__next')!;
+    const step = () => (track.querySelector<HTMLElement>('.timeline__item')?.offsetWidth ?? 300) + 32;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    root.querySelectorAll<HTMLButtonElement>('.timeline__btn').forEach((btn) =>
+      btn.addEventListener('click', () => track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: 'smooth' })),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
+<style>
+  .timeline { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-s); }
+  .timeline__track {
+    list-style: none; padding: 0 0 var(--space-s);
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--space-l)) / 3);
+    gap: var(--space-l);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  @media (max-width: 1100px) { .timeline__track { grid-auto-columns: calc((100% - var(--space-l)) / 2); } }
+  @media (max-width: 700px) { .timeline__track { grid-auto-columns: 85%; } }
+  .timeline__track:focus-visible { outline-offset: 6px; }
+  .timeline__item { scroll-snap-align: start; display: grid; grid-template-rows: auto auto 1fr; position: relative; }
+  .timeline__photo { aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden; background: var(--color-bg-alt); }
+  .timeline__photo :global(picture), .timeline__photo :global(img) { width: 100%; height: 100%; }
+  .timeline__photo :global(img) { object-fit: cover; }
+  .timeline__photo--logo { background: var(--color-bg); }
+  .timeline__photo--logo :global(img) { object-fit: contain; padding: var(--space-m); }
+
+  /* Lijn met bolletje tussen foto en tekst */
+  .timeline__dot { position: relative; height: var(--space-l); display: block; }
+  .timeline__dot::before { content: ''; position: absolute; left: calc(-1 * var(--space-l)); right: 0; top: 50%; border-top: 2px solid var(--color-border); }
+  .timeline__item:first-child .timeline__dot::before { left: 50%; }
+  .timeline__dot::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; border-radius: 50%;
+    background: var(--color-text); border: 3px solid var(--color-yellow); transform: translate(-50%, -50%);
+  }
+
+  .timeline__body { text-align: center; display: grid; align-content: start; gap: var(--space-xs); padding-inline: var(--space-xs); }
+  .timeline__date { font-weight: 600; font-size: var(--text-s); color: var(--color-text-muted); }
+  .timeline__body h3 { font-size: var(--text-l); }
+  .timeline__body p:not(.timeline__date) { font-size: var(--text-s); }
+  .timeline__body a { color: var(--color-text); text-decoration-color: var(--color-yellow); text-decoration-thickness: 2px; font-weight: 600; }
+
+  .timeline__btn {
+    width: 3rem; height: 3rem; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; align-self: start; margin-top: calc(var(--space-xl) * 1.2);
+    background: var(--color-yellow); color: var(--color-text);
+    transition: background-color 0.2s, opacity 0.2s;
+  }
+  .timeline__btn:hover:not(:disabled) { background: var(--color-text); color: var(--color-yellow); }
+  .timeline__btn:disabled { opacity: 0.35; cursor: default; }
+  @media (max-width: 700px) {
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .timeline__track { grid-column: 1 / -1; grid-row: 1; }
+    .timeline__btn { grid-row: 2; margin-top: 0; }
+    .timeline__prev { justify-self: end; }
+  }
+</style>

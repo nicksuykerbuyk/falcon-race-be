@@ -4,40 +4,51 @@
  */
 import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { ui, type Lang } from '../../i18n';
 
 interface Props {
   images: { src: ImageMetadata; alt: string }[];
+  lang?: Lang;
+  /** Aantal kolommen op desktop (standaard 4) */
+  columns?: number;
+  /** Beeldverhouding van de foto's, bv. "4 / 5" (standaard 5 / 4) */
+  ratio?: string;
 }
 
-const { images } = Astro.props;
+const { images, lang = 'nl', columns = 4, ratio = '5 / 4' } = Astro.props;
+const t = ui[lang].gallery;
 const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1200, format: 'webp' })));
 ---
 
-<ul class="gallery">
+<div class="gallery-wrap" data-gallery>
+<ul class="gallery" style={`--gallery-cols: ${columns}; --gallery-ratio: ${ratio}`}>
   {images.map((img, i) => (
     <li>
       <a href={large[i].src} data-gallery-item data-alt={img.alt}>
-        <Picture src={img.src} alt={img.alt} widths={[300, 480, 640]} sizes="(max-width: 600px) 50vw, 280px" formats={['avif', 'webp']} />
+        <Picture src={img.src} alt={img.alt} widths={[300, 480, 640]} sizes="(max-width: 760px) 50vw, 340px" formats={['avif', 'webp']} />
       </a>
     </li>
   ))}
 </ul>
 
-<dialog class="gallery__dialog" aria-label="Foto vergroot">
+<dialog class="gallery__dialog" aria-label={t.dialog}>
   <figure class="gallery__figure">
     <img alt="" />
     <figcaption class="gallery__count" aria-live="polite"></figcaption>
   </figure>
-  <button type="button" class="gallery__btn gallery__close" aria-label="Sluiten">×</button>
-  <button type="button" class="gallery__btn gallery__nav gallery__prev" aria-label="Vorige foto">‹</button>
-  <button type="button" class="gallery__btn gallery__nav gallery__next" aria-label="Volgende foto">›</button>
+  <button type="button" class="gallery__btn gallery__close" aria-label={t.close}>×</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__prev" aria-label={t.prev}>‹</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__next" aria-label={t.next}>›</button>
 </dialog>
+</div>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('.gallery__dialog');
+  // Elke galerij op de pagina heeft een eigen lightbox (bv. de Medibird-foto's en de grote fotogalerij)
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+  const dialog = root.querySelector<HTMLDialogElement>('.gallery__dialog');
   const big = dialog?.querySelector('img');
   const count = dialog?.querySelector<HTMLElement>('.gallery__count');
-  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]'));
+  const items = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]'));
   let current = 0;
 
   const show = (i: number) => {
@@ -88,12 +99,13 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
     const dx = e.changedTouches[0].clientX - startX;
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
   });
+  });
 </script>
 
 <style>
-  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(var(--gallery-cols, 4), minmax(0, 1fr)); }
   @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .gallery a { display: block; aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; }
+  .gallery a { display: block; aspect-ratio: var(--gallery-ratio, 5 / 4); border-radius: var(--radius-m); overflow: hidden; }
   .gallery picture { display: block; height: 100%; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.2s; }
   .gallery a:hover img { transform: scale(1.03); }
