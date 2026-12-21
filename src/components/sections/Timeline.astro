@@ -14,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = home[lang].timeline;
-const items = await getCollection('tijdlijn');
+const items = (await getCollection('tijdlijn')).sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <div class="timeline" data-timeline>

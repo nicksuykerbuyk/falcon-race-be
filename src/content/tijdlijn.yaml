@@ -1,5 +1,6 @@
-# Tijdlijn "Falcon Race door de jaren heen" (NL + EN). Volgorde hier = volgorde op de site.
-- id: 2023-falconrace-cz
+# Tijdlijn "Falcon Race door de jaren heen" (NL + EN).
+# Volgorde op de site = het nummer vooraan de id (01, 02, …). Nieuw item? Geef het het volgende nummer.
+- id: 01-2023-falconrace-cz
   datum: { nl: '2023', en: '2023' }
   titel: { nl: Falconrace.cz, en: Falconrace.cz }
   tekst:
@@ -8,7 +9,7 @@
   foto: ../assets/tijdlijn/Falconrace-2023.jpg
   alt: { nl: Falconrace.cz in 2023, en: Falconrace.cz in 2023 }
 
-- id: 2024-falconrace-cz-hunting-days
+- id: 02-2024-falconrace-cz-hunting-days
   datum: { nl: '2024', en: '2024' }
   titel: { nl: Falconrace.cz & hunting days, en: Falconrace.cz & hunting days }
   tekst:
@@ -18,7 +19,7 @@
   alt: { nl: Falconrace.cz en jachtdagen in 2024, en: Falconrace.cz and hunting days in 2024 }
   video: https://www.youtube.com/watch?v=0nsAuSG0fK4&t=72s
 
-- id: 2024-oprichting
+- id: 03-2024-oprichting
   datum: { nl: '2024', en: '2024' }
   titel: { nl: Oprichting Falconrace.be, en: Founding of Falconrace.be }
   tekst:
@@ -28,7 +29,7 @@
   alt: { nl: Logo van Falcon Race BE, en: Falcon Race BE logo }
   logo: true
 
-- id: 2024-training-day-1
+- id: 04-2024-training-day-1
   datum: { nl: Augustus 2024, en: August 2024 }
   titel: { nl: Training Day 1, en: Training Day 1 }
   tekst:
@@ -37,7 +38,7 @@
   foto: ../assets/tijdlijn/Training-day-1.jpg
   alt: { nl: Eerste trainingsdag in Essen, en: First training day in Essen }
 
-- id: 2024-training-day-2
+- id: 05-2024-training-day-2
   datum: { nl: Oktober 2024, en: October 2024 }
   titel: { nl: Training Day 2, en: Training Day 2 }
   tekst:
@@ -46,7 +47,7 @@
   foto: ../assets/tijdlijn/Training-day-2.jpg
   alt: { nl: Tweede trainingsdag in Essen, en: Second training day in Essen }
 
-- id: 2025-falconrace-cz
+- id: 06-2025-falconrace-cz
   datum: { nl: '2025', en: '2025' }
   titel: { nl: Falconrace.cz, en: Falconrace.cz }
   tekst:
@@ -56,7 +57,7 @@
   alt: { nl: Falconrace.cz in 2025, en: Falconrace.cz in 2025 }
   video: https://www.youtube.com/watch?v=PuNvG6wCMDI&t=56s
 
-- id: 2025-hunting-days
+- id: 07-2025-hunting-days
   datum: { nl: '2025', en: '2025' }
   titel: { nl: Hunting Days, en: Hunting Days }
   tekst:
@@ -65,7 +66,7 @@
   foto: ../assets/tijdlijn/Hunting-days-2025.jpg
   alt: { nl: Jachtdagen in 2025, en: Hunting days in 2025 }
 
-- id: 2025-jachtreis-spanje
+- id: 08-2025-jachtreis-spanje
   datum: { nl: November 2025, en: November 2025 }
   titel: { nl: Jachtreis Spanje, en: Hunting trip Spain }
   tekst:
@@ -74,7 +75,7 @@
   foto: ../assets/tijdlijn/Jachtreis-Spanje.jpg
   alt: { nl: Jachtreis in Spanje, en: Hunting trip in Spain }
 
-- id: 2026-training-day-3
+- id: 09-2026-training-day-3
   datum: { nl: Februari 2026, en: February 2026 }
   titel: { nl: Training Day 3, en: Training Day 3 }
   tekst:
@@ -83,7 +84,7 @@
   foto: ../assets/tijdlijn/Training-day-3.jpg
   alt: { nl: Derde trainingsdag in Essen, en: Third training day in Essen }
 
-- id: 2026-iffsr-meeting
+- id: 10-2026-iffsr-meeting
   datum: { nl: Februari 2026, en: February 2026 }
   titel: { nl: IFFSR meeting, en: IFFSR meeting }
   tekst:
@@ -92,7 +93,7 @@
   foto: ../assets/tijdlijn/IFFSR.jpg
   alt: { nl: IFFSR-meeting in Dubai, en: IFFSR meeting in Dubai }
 
-- id: 2026-iaf-museum
+- id: 11-2026-iaf-museum
   datum: { nl: Maart 2026, en: March 2026 }
   titel: { nl: Bezoek IAF museum, en: Visit IAF museum }
   tekst:

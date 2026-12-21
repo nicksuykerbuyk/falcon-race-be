@@ -1,7 +1,7 @@
 /**
  * Vaste velden voor inhoud die zich herhaalt (vergelijkbaar met ACF-veldgroepen).
  * Falcon Race: enkel de tijdlijn "Falcon Race door de jaren heen", tweetalig (NL + EN).
- * Elk item staat in src/content/tijdlijn.yaml; de volgorde in dat bestand is de volgorde op de site.
+ * Elk item staat in src/content/tijdlijn.yaml; de volgorde op de site volgt het nummer vooraan de id.
  */
 import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';

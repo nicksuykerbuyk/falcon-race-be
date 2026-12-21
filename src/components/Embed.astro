@@ -48,7 +48,7 @@ const kind = t.kinds[label.kind] ?? label.kind;
   <div class="embed__placeholder">
     <p class="embed__title">{title}</p>
     <p>
-      {t.notice(kind, label.provider)}
+      {t.notice(kind, label.provider)}{' '}
       {t.more} <a href={localePath('/privacy/', lang)}>{t.privacy}</a>.
     </p>
     <div class="embed__actions">
