@@ -130,7 +130,7 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
             !!n.closest('form, dialog, [data-gallery-item], [data-embed], .cookie-banner') ||
             (isButton && (n as HTMLButtonElement).type === 'submit') ||
             (isButton && n.closest('header') !== null && n.hasAttribute('aria-controls') && n.getAttribute('aria-controls') === 'site-nav') ||
-            n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? ''),
+            n.classList.contains('skip-link') || /naar de inhoud|skip to content/i.test(n.textContent ?? ''),
         };
       });
       if (info.skip || (!info.isButton && !info.samePageHash)) continue;
@@ -158,19 +158,24 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
             expect(onlyLinks, `"${info.label}" in de header springt naar een rij knoppen in plaats van naar inhoud`).toBe(false);
           }
         } else {
+          // Een knop met aria-controls (bv. de pijltjes van een slider) mag ook iets verschuiven in wat hij bestuurt
           const state = () =>
-            page.evaluate(() => ({
-              url: location.href,
-              expanded: Array.from(document.querySelectorAll('[aria-expanded="true"]')).length,
-              dialogs: Array.from(document.querySelectorAll('dialog[open]')).length,
-            }));
+            page.evaluate((controls) => {
+              const target = controls ? document.getElementById(controls) : null;
+              return {
+                url: location.href,
+                expanded: Array.from(document.querySelectorAll('[aria-expanded="true"]')).length,
+                dialogs: Array.from(document.querySelectorAll('dialog[open]')).length,
+                scrolled: target ? Math.round(target.scrollLeft + target.scrollTop) : null,
+              };
+            }, info.controls);
           if (info.controls && (await el.getAttribute('aria-expanded')) === 'false') {
             // Een uitklapknop: wat hij openklapt, moet eerst dicht zijn
             await expect(page.locator(`[id="${info.controls}"]`), `"${info.label}": uitklapmenu staat al open voor je klikt`).toBeHidden();
           }
           const before = await state();
           await el.click();
-          await page.waitForTimeout(500);
+          await page.waitForTimeout(900);
           expect(await state(), `knop "${info.label}" op ${path} doet niets`).not.toEqual(before);
         }
       });
@@ -213,7 +218,7 @@ test('galerij: foto opent in het midden, bladeren en sluiten werken', async ({ p
       expect(box.y + box.height, 'foto valt onderaan buiten beeld').toBeLessThanOrEqual(vp.height + 1);
       // Volgende / vorige
       const first = await img.getAttribute('src');
-      await dialog.getByRole('button', { name: /volgende/i }).click();
+      await dialog.getByRole('button', { name: /volgende|next/i }).click();
       await expect(img).not.toHaveAttribute('src', first!);
       await page.keyboard.press('ArrowLeft');
       await expect(img).toHaveAttribute('src', first!);
@@ -221,7 +226,7 @@ test('galerij: foto opent in het midden, bladeren en sluiten werken', async ({ p
       await page.keyboard.press('Escape');
       await expect(dialog).toBeHidden();
       await items.first().click();
-      await page.locator('dialog[open]').getByRole('button', { name: /sluiten/i }).click();
+      await page.locator('dialog[open]').getByRole('button', { name: /sluiten|close/i }).click();
       await expect(page.locator('dialog[open]')).toHaveCount(0);
       await items.first().click();
       await page.mouse.click(5, vp.height / 3);

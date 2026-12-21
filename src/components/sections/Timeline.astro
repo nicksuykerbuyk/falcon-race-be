@@ -48,13 +48,18 @@ const items = (await getCollection('tijdlijn')).sort((a, b) => a.id.localeCompar
     const prev = root.querySelector<HTMLButtonElement>('.timeline__prev')!;
     const next = root.querySelector<HTMLButtonElement>('.timeline__next')!;
     const step = () => (track.querySelector<HTMLElement>('.timeline__item')?.offsetWidth ?? 300) + 32;
+    // Aan het begin springt "Vorige" naar het einde, aan het einde springt "Volgende" terug naar het begin
     const update = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
+      prev.dataset.wrap = String(track.scrollLeft <= 2);
+      next.dataset.wrap = String(track.scrollLeft >= max);
     };
     root.querySelectorAll<HTMLButtonElement>('.timeline__btn').forEach((btn) =>
-      btn.addEventListener('click', () => track.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: 'smooth' })),
+      btn.addEventListener('click', () => {
+        const dir = Number(btn.dataset.dir);
+        if (btn.dataset.wrap === 'true') track.scrollTo({ left: dir < 0 ? track.scrollWidth : 0, behavior: 'smooth' });
+        else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+      }),
     );
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -102,8 +107,7 @@ const items = (await getCollection('tijdlijn')).sort((a, b) => a.id.localeCompar
     background: var(--color-yellow); color: var(--color-text);
     transition: background-color 0.2s, opacity 0.2s;
   }
-  .timeline__btn:hover:not(:disabled) { background: var(--color-text); color: var(--color-yellow); }
-  .timeline__btn:disabled { opacity: 0.35; cursor: default; }
+  .timeline__btn:hover { background: var(--color-text); color: var(--color-yellow); }
   @media (max-width: 700px) {
     .timeline { grid-template-columns: 1fr 1fr; }
     .timeline__track { grid-column: 1 / -1; grid-row: 1; }
