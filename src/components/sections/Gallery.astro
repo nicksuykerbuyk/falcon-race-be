@@ -13,15 +13,17 @@ interface Props {
   columns?: number;
   /** Beeldverhouding van de foto's, bv. "4 / 5" (standaard 5 / 4) */
   ratio?: string;
+  /** Aantal kolommen op gsm (standaard 2) */
+  mobileColumns?: number;
 }
 
-const { images, lang = 'nl', columns = 4, ratio = '5 / 4' } = Astro.props;
+const { images, lang = 'nl', columns = 4, ratio = '5 / 4', mobileColumns = 2 } = Astro.props;
 const t = ui[lang].gallery;
 const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1200, format: 'webp' })));
 ---
 
 <div class="gallery-wrap" data-gallery>
-<ul class="gallery" style={`--gallery-cols: ${columns}; --gallery-ratio: ${ratio}`}>
+<ul class="gallery" style={`--gallery-cols: ${columns}; --gallery-cols-mobile: ${mobileColumns}; --gallery-ratio: ${ratio}`}>
   {images.map((img, i) => (
     <li>
       <a href={large[i].src} data-gallery-item data-alt={img.alt}>
@@ -104,7 +106,7 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
 
 <style>
   .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(var(--gallery-cols, 4), minmax(0, 1fr)); }
-  @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .gallery { grid-template-columns: repeat(var(--gallery-cols-mobile, 2), minmax(0, 1fr)); gap: var(--space-xs); } }
   .gallery a { display: block; aspect-ratio: var(--gallery-ratio, 5 / 4); border-radius: var(--radius-m); overflow: hidden; }
   .gallery picture { display: block; height: 100%; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.2s; }

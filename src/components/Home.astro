@@ -14,8 +14,9 @@ import Embed from './Embed.astro';
 import heroImg from '../assets/fotos/valk-closeup.webp';
 import valkerijImg from '../assets/fotos/Hoofdfoto-2.jpeg';
 import ontstaanImg from '../assets/galerij/Falcon-Race-Belgium-20.jpg';
-import posterNl from '../assets/fotos/falcon-race-open-training-day.jpeg';
-import posterEn from '../assets/fotos/falcon-race-open-training-day-engels.jpeg';
+// Let op: op de oude site heet de Nederlandse affiche '...-engels' en de Engelse zonder toevoeging
+import posterEn from '../assets/fotos/falcon-race-open-training-day.jpeg';
+import posterNl from '../assets/fotos/falcon-race-open-training-day-engels.jpeg';
 import medibirdLogo from '../assets/logos/medibird.png';
 import medibird1 from '../assets/fotos/Medibird-1.jpg';
 import medibird2 from '../assets/fotos/Medibird-2.jpg';
@@ -25,6 +26,7 @@ import iffsr from '../assets/logos/IFFSR.jpeg';
 import stijnSuy from '../assets/logos/stijn-suy.jpg';
 import medibirdPartner from '../assets/logos/medibird-partner.png';
 import billie from '../assets/logos/billie-branding.webp';
+import filmPoster from '../assets/galerij/Falcon-Race-Belgium-8.jpeg';
 
 interface Props {
   lang: Lang;
@@ -98,7 +100,7 @@ const partners = [
     {t.medibird.text.map((p) => <p set:html={p} />)}
   </div>
   <div class="container medibird__photos">
-    <Gallery images={medibirdPhotos} lang={lang} columns={3} ratio="4 / 5" />
+    <Gallery images={medibirdPhotos} lang={lang} columns={3} mobileColumns={3} ratio="4 / 5" />
   </div>
 </section>
 
@@ -164,7 +166,7 @@ const partners = [
 <!-- Filmpje -->
 <section id="falcon" class="section section--tight">
   <div class="container film">
-    <Embed type="youtube" id="0nsAuSG0fK4" title={t.film.title} lang={lang} />
+    <Embed type="youtube" id="0nsAuSG0fK4" title={t.film.title} lang={lang} poster={filmPoster} />
   </div>
 </section>
 
@@ -179,7 +181,7 @@ const partners = [
         <p set:html={t.goals.outro} />
       </div>
     </div>
-    <Gallery images={galleryImages} lang={lang} />
+    <Gallery images={galleryImages} lang={lang} ratio="1 / 1" />
   </div>
 </section>
 
@@ -221,11 +223,11 @@ const partners = [
   /* Medibird */
   .medibird__logo { display: block; width: 160px; }
   .medibird__photos { margin-top: var(--space-l); }
-  @media (max-width: 600px) { .medibird__photos :global(.gallery) { --gallery-cols: 3 !important; } }
 
   /* Partners */
   .partners { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-l); }
   .partners li { width: var(--partner-logo); }
+  @media (max-width: 600px) { .partners { gap: var(--space-m); } .partners li { width: calc(var(--partner-logo) * 0.75); } }
   .partners a { display: block; transition: transform 0.2s; }
   .partners a:hover { transform: scale(1.05); }
   .partners :global(img) { width: 100%; height: auto; }

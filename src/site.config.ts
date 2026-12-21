@@ -6,7 +6,7 @@ export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://falconrace.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
+  previewUrl: 'https://falcon-race-be.nick-c6f.workers.dev',
   name: 'Falcon Race BE',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'Falconrace.BE is een vzw en de Belgische tak van Falconrace.cz: roofvogelraces, trainingsdagen en valkerij als immaterieel cultureel erfgoed.',
@@ -68,7 +68,7 @@ export const site = {
      * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
      * die altijd slaagt: vervangen door de echte sleutel per site.
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAG6H2NLDUjN0ffCo',
   },
 
   /**

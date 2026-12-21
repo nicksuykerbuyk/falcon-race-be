@@ -12,6 +12,8 @@
  *   (YouTube: https://www.youtube-nocookie.com, Maps: https://www.google.com);
  * - 'youtube' en/of 'maps' in site.privacy.embeds zetten (andere diensten in privacy.extraProcessors).
  */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { embedLabels } from '../lib/consent';
 import { ui, localePath, type Lang } from '../i18n';
 
@@ -28,9 +30,11 @@ interface Props {
   /** Beeldverhouding, bv. "16 / 9" */
   ratio?: string;
   lang?: Lang;
+  /** Optionele voorbeeldfoto achter de uitleg (de inhoud zelf laadt nog altijd pas na een klik) */
+  poster?: ImageMetadata;
 }
 
-const { type, id, src, title, provider, ratio, lang = 'nl' } = Astro.props;
+const { type, id, src, title, provider, ratio, lang = 'nl', poster } = Astro.props;
 const t = ui[lang].embed;
 const label = type === 'iframe' ? { provider: provider ?? 'een externe dienst', kind: 'inhoud' } : embedLabels[type];
 const frameSrc = type === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1` : src;
@@ -39,7 +43,8 @@ const aspect = ratio ?? (type === 'maps' ? '4 / 3' : '16 / 9');
 const kind = t.kinds[label.kind] ?? label.kind;
 ---
 
-<div class="embed" data-embed data-src={frameSrc} data-title={title} style={`--embed-ratio: ${aspect}`}>
+<div class={`embed${poster ? ' embed--poster' : ''}`} data-embed data-src={frameSrc} data-title={title} style={`--embed-ratio: ${aspect}`}>
+  {poster && <Picture src={poster} alt="" class="embed__poster" widths={[640, 960, 1280]} sizes="(max-width: 1100px) 100vw, 1024px" formats={['avif', 'webp']} />}
   <div class="embed__placeholder">
     <p class="embed__title">{title}</p>
     <p>
@@ -79,6 +84,13 @@ const kind = t.kinds[label.kind] ?? label.kind;
     background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg));
     border: 1px solid var(--color-border);
   }
+  .embed { position: relative; isolation: isolate; }
+  .embed :global(.embed__poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .embed--poster::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-overlay, rgb(0 0 0 / 0.55)); }
+  .embed[data-loaded]::before { display: none; }
+  .embed--poster .embed__placeholder { color: var(--color-primary-contrast, #fff); max-width: 40rem; }
+  .embed--poster .embed__placeholder a:not(.btn) { color: inherit; }
+  .embed--poster .btn--primary { background: var(--color-yellow, var(--color-accent)); color: var(--color-text); }
   .embed__placeholder {
     height: 100%;
     display: grid; align-content: center; gap: var(--space-s);
